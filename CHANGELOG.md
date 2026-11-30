@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Lint toolchain: eslint 10 and neostandard 0.14.1, with eslint-plugin-react-hooks 7, eslint-plugin-react-refresh 0.5
+  and typescript-eslint 8.74 (dev only, no code change). react-hooks 7's new `set-state-in-effect` rule is turned off
+  in `eslint.config.js` (one hit, `PriorStatePanel.tsx`; fixing it would change behaviour).
+
 ## 0.2.0 — 2026-11-28
 
 ### Added
