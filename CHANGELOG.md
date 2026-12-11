@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## 0.2.1 — 2026-12-11
+
+### Security
+
+- **pryv 3.23.0** (from 3.20.0): picks up the library security fix shipped in pryv 3.22.0 (apiEndpoint host
+  parsing). An npm `overrides` entry pins the copy used by `pryv-account-backup` (git pin v0.10.0) to the same
+  version, so a single pryv 3.23.0 is installed.
+
 ### Changed
 
 - Lint toolchain: eslint 10 and neostandard 0.14.1, with eslint-plugin-react-hooks 7, eslint-plugin-react-refresh 0.5

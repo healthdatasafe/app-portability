@@ -1,7 +1,7 @@
 {
   "name": "app-portability",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "User-facing 'Download all my data' web app for HDS. Subject-side self-service for GDPR Art. 15/20, HIPAA §164.524, Swiss nLPD Art. 25.",
   "license": "BSD-3-Clause",
@@ -30,7 +30,7 @@
   "dependencies": {
     "fflate": "^0.8.2",
     "hds-style": "github:healthdatasafe/style-package#0.6.0",
-    "pryv": "3.20.0",
+    "pryv": "3.23.0",
     "pryv-account-backup": "github:pryv/pryv-account-backup#v0.10.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
@@ -60,6 +60,7 @@
   },
   "overrides": {
     "backloop.dev": "git+https://github.com/perki/backloop.dev-node.git#v5.2.1",
+    "pryv": "$pryv",
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^7.1.6"
     }
