@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Security
+
+- undici 7.30.5 (dev only, used by the test environment): fixes the open undici advisories. No app change.
+
 ## 0.2.1 — 2026-12-11
 
 ### Security
