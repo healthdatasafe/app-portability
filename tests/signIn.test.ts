@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const fake = vi.hoisted(() => ({
+  info: vi.fn(async () => ({ register: 'https://reg.example/' })),
   login: vi.fn(),
   mfaVerify: vi.fn(),
   mfaChallenge: vi.fn()
@@ -8,14 +9,15 @@ const fake = vi.hoisted(() => ({
 
 vi.mock('pryv', () => ({
   Service: class {
-    info = async () => ({ register: 'https://reg.example/' });
+    info = fake.info;
     login = fake.login;
     mfaVerify = fake.mfaVerify;
     mfaChallenge = fake.mfaChallenge;
   }
 }));
 
-const { signIn, verifyMfaCode, resendMfaCode, mfaKind, MAX_MFA_ATTEMPTS } = await import('../src/services/signIn');
+const { signIn, verifyMfaCode, resendMfaCode, mfaKind, isValidUsername, INVALID_USERNAME_MESSAGE, MAX_MFA_ATTEMPTS } =
+  await import('../src/services/signIn');
 
 const SERVICE_URL = 'https://reg.example/service/info';
 const connection = { endpoint: 'https://u.example/', apiEndpoint: 'https://tok@u.example/', token: 'tok' };
@@ -41,6 +43,7 @@ async function pendingStep (method?: string) {
 
 describe('signIn (pryv-account-backup 0.10.0 MFA flow)', () => {
   beforeEach(() => {
+    fake.info.mockClear();
     fake.login.mockReset();
     fake.mfaVerify.mockReset();
     fake.mfaChallenge.mockReset();
@@ -54,6 +57,33 @@ describe('signIn (pryv-account-backup 0.10.0 MFA flow)', () => {
 
   it('requires all the fields', async () => {
     await expect(signIn(SERVICE_URL, 'alice', '')).rejects.toThrow(/required/);
+  });
+
+  it('a username pryv cannot place in an apiEndpoint is refused before any request (B-2026-12-14-35)', async () => {
+    for (const bad of ['bad user/x', 'a.b', 'x:y', '-alice']) {
+      await expect(signIn(SERVICE_URL, bad, 'pw')).resolves.toEqual({ kind: 'invalid', message: INVALID_USERNAME_MESSAGE });
+    }
+    expect(fake.info).not.toHaveBeenCalled();
+    expect(fake.login).not.toHaveBeenCalled();
+  });
+
+  it('a registry answer that is not a valid username is refused before the login call', async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ uid: 'evil.example/x' }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      await expect(signIn(SERVICE_URL, 'alice@example.com', 'pw')).resolves.toMatchObject({ kind: 'invalid' });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(fake.login).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('isValidUsername: letters, digits and hyphens, not starting with a hyphen', () => {
+    expect(isValidUsername('alice-2')).toBe(true);
+    expect(isValidUsername('bad user/x')).toBe(false);
+    expect(isValidUsername('-alice')).toBe(false);
+    expect(isValidUsername('')).toBe(false);
   });
 
   it('a wrong password is thrown as is', async () => {

@@ -157,7 +157,7 @@ export function ScreenLogin ({ serviceInfoUrl, onSubmit, onError }: Props) {
       mfaInputRef.current?.focus();
       return;
     }
-    if (result.kind === 'restart') {
+    if (result.kind === 'restart' || result.kind === 'invalid') {
       endMfaStep();
       setLoginMessage({ text: result.message, kind: 'error' });
       return;

@@ -50,6 +50,16 @@ describe('ScreenLogin sign-in', () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  it('an invalid username shows inline on the form, not the error page (B-2026-12-14-35)', async () => {
+    svc.signIn.mockResolvedValueOnce({ kind: 'invalid', message: 'This username is not valid.' });
+    const { onSubmit, onError } = setup();
+    fireEvent.click(screen.getByRole('button', { name: 'Start backup' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('This username is not valid.');
+    expect(onError).not.toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Start backup' })).toBeEnabled();
+  });
+
   it('with MFA, asks for the code, shows a wrong code inline, then starts the backup', async () => {
     svc.signIn.mockResolvedValueOnce({ kind: 'mfa', mfa: pending });
     const { onSubmit } = setup();
