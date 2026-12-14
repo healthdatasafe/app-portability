@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## 0.2.3 — 2026-12-14
+
+### Fixed
+
+- **An invalid username is shown on the sign-in form** (B-2026-12-14-35): a username pryv cannot place in an API
+  endpoint (anything but letters, digits and hyphens, e.g. `bad user/x`) made pryv throw and the app showed the
+  full-page "Something went wrong" screen. The sign-in now checks the username first, with pryv's own rule, and
+  says inline that it is not valid (and to enter the full address to sign in with an email). No request goes out.
+  A username returned by the registry for an email is checked the same way before the login call.
+
 ## 0.2.2 — 2026-12-14
 
 ### Security
