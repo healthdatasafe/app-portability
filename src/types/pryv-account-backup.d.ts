@@ -1,7 +1,7 @@
 /*
  * Local declarations for the pryv-account-backup modules imported by
  * src/services/backupRunner.ts and src/services/signIn.ts. The package
- * (v0.10.0) ships plain CommonJS with no .d.ts; these mirror the JSDoc
+ * (v0.10.1) ships plain CommonJS with no .d.ts; these mirror the JSDoc
  * signatures in its src/methods/*.js and src/lib/signInWithMfa.js.
  *
  * Every download/toJSONFile takes a node-style `callback (err)` and an

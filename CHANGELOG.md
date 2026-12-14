@@ -2,8 +2,16 @@
 
 ## [Unreleased]
 
+## 0.2.2 — 2026-12-14
+
 ### Security
 
+- **pryv-account-backup 0.10.1** (from 0.10.0): moves its `pryv` dependency to `^3.24.0`, so **pryv 3.24.0** (from
+  3.23.0) here too, still one copy through the `overrides` entry. pryv 3.24.0 is additive (request timeout and
+  cancellation options, unused here, and two `getEventsStreamed()` fixes). The resource fetchers the app imports
+  (`src/methods/*`) are unchanged in 0.10.1, so the ZIP layout is the same and stays restorable with the 0.10.1
+  CLI; `toolVersion` in `sync-state.json` is 0.10.1. The other 0.10.1 changes are in the CLI (an invalid username
+  stops the backup script with a message) and its README (a restore meets the target's size limits and quotas).
 - undici 7.30.5 (dev only, used by the test environment): fixes the open undici advisories. No app change.
 
 ## 0.2.1 — 2026-12-11
