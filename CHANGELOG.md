@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## 0.2.4 — 2026-12-14
+
+### Fixed
+
+- **An email with no account is shown on the sign-in form**: signing in with an email no account uses showed the
+  full-page "Something went wrong" screen with the raw code `UNKNOWN_EMAIL`. The form now says inline "No account
+  uses this email address. Check it, or sign in with your username." A wrong password still goes to the error page,
+  as before.
+
 ## 0.2.3 — 2026-12-14
 
 ### Fixed
