@@ -26,7 +26,7 @@ import { strToU8 } from 'fflate';
 
 const SYNC_STATE_FILE = 'sync-state.json';
 const HDS_MANIFEST_FILE = 'hds-manifest.json';
-const TOOL_VERSION = '0.10.0'; // matches upstream pryv-account-backup pin
+const TOOL_VERSION = '0.10.1'; // matches upstream pryv-account-backup pin
 
 export const RESOURCE_STEPS = [
   { id: 'metadata', label: 'Account, streams, profile, accesses' },
