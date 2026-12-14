@@ -29,7 +29,7 @@ export interface PendingMfa {
   attempts: number;
 }
 
-/** `invalid`: the username cannot be used, nothing was sent (the form shows `message`). */
+/** `invalid`: the username or email cannot be used, no login call was made (the form shows `message`). */
 export type SignInResult =
   | { kind: 'connected'; connection: PryvConnection }
   | { kind: 'mfa'; mfa: PendingMfa }
@@ -38,6 +38,8 @@ export type SignInResult =
 export const INVALID_USERNAME_MESSAGE =
   'This username is not valid: a username has only letters, digits and hyphens. ' +
   'To sign in with your email, enter the full address.';
+
+export const UNKNOWN_EMAIL_MESSAGE = 'No account uses this email address. Check it, or sign in with your username.';
 
 /**
  * Same rule as pryv's `Service.buildAPIEndpoint` (3.24.0): a username is letters, digits and `-`.
@@ -79,7 +81,13 @@ export async function signIn (serviceInfoUrl: string, identifier: string, passwo
     return { kind: 'invalid', message: INVALID_USERNAME_MESSAGE };
   }
   // Email → username via the registration host (no-op for a bare username).
-  const username = await resolveUsernameFromEmail(serviceInfoUrl, identifier);
+  let username: string;
+  try {
+    username = await resolveUsernameFromEmail(serviceInfoUrl, identifier);
+  } catch (err) {
+    if ((err as Error)?.message === 'UNKNOWN_EMAIL') return { kind: 'invalid', message: UNKNOWN_EMAIL_MESSAGE };
+    throw err;
+  }
   if (!isValidUsername(username)) return { kind: 'invalid', message: INVALID_USERNAME_MESSAGE };
   const service = new (pryv as any).Service(serviceInfoUrl);
   await service.info();

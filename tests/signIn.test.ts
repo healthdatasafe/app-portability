@@ -16,8 +16,10 @@ vi.mock('pryv', () => ({
   }
 }));
 
-const { signIn, verifyMfaCode, resendMfaCode, mfaKind, isValidUsername, INVALID_USERNAME_MESSAGE, MAX_MFA_ATTEMPTS } =
-  await import('../src/services/signIn');
+const {
+  signIn, verifyMfaCode, resendMfaCode, mfaKind, isValidUsername,
+  INVALID_USERNAME_MESSAGE, UNKNOWN_EMAIL_MESSAGE, MAX_MFA_ATTEMPTS
+} = await import('../src/services/signIn');
 
 const SERVICE_URL = 'https://reg.example/service/info';
 const connection = { endpoint: 'https://u.example/', apiEndpoint: 'https://tok@u.example/', token: 'tok' };
@@ -73,6 +75,19 @@ describe('signIn (pryv-account-backup 0.10.0 MFA flow)', () => {
     try {
       await expect(signIn(SERVICE_URL, 'alice@example.com', 'pw')).resolves.toMatchObject({ kind: 'invalid' });
       expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(fake.login).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('an email with no account is said on the form, without the raw UNKNOWN_EMAIL code', async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ id: 'unknown-email' }), { status: 404 }));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      await expect(signIn(SERVICE_URL, 'nobody@example.invalid', 'pw'))
+        .resolves.toEqual({ kind: 'invalid', message: UNKNOWN_EMAIL_MESSAGE });
+      expect(UNKNOWN_EMAIL_MESSAGE).not.toContain('UNKNOWN_EMAIL');
       expect(fake.login).not.toHaveBeenCalled();
     } finally {
       vi.unstubAllGlobals();

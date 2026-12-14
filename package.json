@@ -1,7 +1,7 @@
 {
   "name": "app-portability",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.2.4",
   "type": "module",
   "description": "User-facing 'Download all my data' web app for HDS. Subject-side self-service for GDPR Art. 15/20, HIPAA §164.524, Swiss nLPD Art. 25.",
   "license": "BSD-3-Clause",
