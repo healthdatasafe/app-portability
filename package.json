@@ -63,6 +63,9 @@
     "pryv": "$pryv",
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^7.1.6"
+    },
+    "globby": {
+      "glob": "^14.0.6"
     }
   },
   "allowScripts": {
