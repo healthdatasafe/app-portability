@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Security
+
+- postcss-selector-parser 7.1.6 → 7.2.1 (override floor `^7.1.8`, GHSA-67xj-gfww-g738, build-time CSS tooling under
+  @tailwindcss/typography) and parse5 8.0.1 → 8.1.1 (GHSA-wp8c-jm64-5g84, dev, under jsdom). Lockfile; the built
+  output is byte-identical, nothing shipped changes.
+
 ## 0.2.4 — 2026-12-14
 
 ### Fixed

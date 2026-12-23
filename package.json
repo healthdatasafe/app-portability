@@ -62,7 +62,7 @@
     "backloop.dev": "git+https://github.com/perki/backloop.dev-node.git#v5.2.1",
     "pryv": "$pryv",
     "@tailwindcss/typography": {
-      "postcss-selector-parser": "^7.1.6"
+      "postcss-selector-parser": "^7.1.8"
     },
     "globby": {
       "glob": "^14.0.6"
